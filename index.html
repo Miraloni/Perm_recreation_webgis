@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пермь: рекреационная обеспеченность</title>
+  <link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./assets/vendor/markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="./assets/vendor/markercluster/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="./assets/vendor/fullscreen/Control.FullScreen.css">
+  <link rel="stylesheet" href="./assets/vendor/search/leaflet-search.min.css">
+  <link rel="stylesheet" href="./assets/vendor/minimap/Control.MiniMap.min.css">
+  <link rel="stylesheet" href="./assets/vendor/mouse-position/L.Control.MousePosition.min.css">
+  <link rel="stylesheet" href="./assets/vendor/measure/leaflet-measure.css">
+  <link rel="stylesheet" href="./assets/style.css?v=20260524-2">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="side-panel">
+      <div class="panel-top">
+        <p class="eyebrow">Аналитическая web-GIS</p>
+        <h1>Пермь: рекреационная обеспеченность</h1>
+      </div>
+
+      <section class="panel-block panel-compact layer-panel">
+        <h2>Слои и легенда</h2>
+        <p>
+          Включайте нужные слои вручную. Условный знак слева показывает, как слой читается на карте.
+        </p>
+        <div id="layerManager" class="layer-manager" aria-label="Переключение тематических слоев"></div>
+        <article id="layerDetails" class="layer-details">
+          Наведите курсор на слой, чтобы увидеть его характеристику.
+        </article>
+      </section>
+
+      <section class="metric-grid" aria-label="Ключевые показатели">
+        <article class="metric-card">
+          <span class="metric-label">Зелёные объекты</span>
+          <strong id="metric-recreation">—</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Приоритетные ячейки 500 м</span>
+          <strong id="metric-priority">—</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Высокий приоритет</span>
+          <strong id="metric-high">—</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Радиус доступа</span>
+          <strong id="metric-access">800 м</strong>
+        </article>
+      </section>
+
+      <details class="panel-block method-details">
+        <summary>Методология и назначение</summary>
+        <p>
+          Карта показывает соотношение существующих рекреационных объектов, 800-метровой зоны доступности
+          и расчётной жилой нагрузки по ячейкам 500×500 м.
+        </p>
+        <p>
+          Приоритетные территории — это зоны, где высокая жилая нагрузка сочетается со слабым покрытием
+          доступом к зелёной инфраструктуре.
+        </p>
+      </details>
+
+      <footer class="panel-footer">
+        <a href="./project-notes.html" target="_blank" rel="noopener">Техническое описание проекта</a>
+        <a href="https://github.com/valeriapigarina/perm-recreation-webgis" target="_blank" rel="noopener">GitHub repository</a>
+      </footer>
+    </aside>
+
+    <main class="map-shell">
+      <div id="map" aria-label="Карта обеспеченности рекреационной инфраструктурой"></div>
+      <button id="mobileToggle" class="mobile-toggle" type="button" aria-expanded="false">О проекте</button>
+      <div class="map-badge">
+        <span id="zoomStage">Режим: ручной выбор слоёв</span>
+        <small>Пермь · рекреационная обеспеченность</small>
+      </div>
+    </main>
+  </div>
+
+  <script src="./assets/vendor/leaflet/leaflet.js"></script>
+  <script src="./assets/vendor/markercluster/leaflet.markercluster.js"></script>
+  <script src="./assets/vendor/fullscreen/Control.FullScreen.js"></script>
+  <script src="./assets/vendor/search/leaflet-search.min.js"></script>
+  <script src="./assets/vendor/minimap/Control.MiniMap.min.js"></script>
+  <script src="./assets/vendor/mouse-position/L.Control.MousePosition.min.js"></script>
+  <script src="./assets/vendor/measure/leaflet-measure.min.js"></script>
+  <script src="./assets/vendor/heat/leaflet-heat.js"></script>
+  <script src="./data/js/perm_boundary.js"></script>
+  <script src="./data/js/city_mask.js"></script>
+  <script src="./data/js/recreation_ply.js"></script>
+  <script src="./data/js/recreation_pnt.js"></script>
+  <script src="./data/js/access_800m.js"></script>
+  <script src="./data/js/deficit_zones.js"></script>
+  <script src="./data/js/deficit_grid.js"></script>
+  <script src="./data/js/priority_cells.js"></script>
+  <script src="./data/js/pressure_points.js"></script>
+  <script src="./data/js/analysis_summary.js"></script>
+  <script src="./assets/app.js?v=20260524-2"></script>
+</body>
+</html>
